@@ -20,6 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # 浏览器会把文件缓存 10 分钟。给每个引用加上版本号，更新后就不会新旧文件混用
+      - name: Stamp file versions
+        run: |
+          v=${GITHUB_SHA::8}
+          sed -i -E "s#(from '|new URL\(')(\./[^'?]+)'#\1\2?v=$v'#" web/*.js
+          sed -i -E "s#(href|src)=\"((app|style|manifest|icons/apple)\.[a-z]+)\"#\1=\"\2?v=$v\"#" web/index.html
+          if grep -nE "from '\./[^'?]+'|new URL\('\./[^'?]+'" web/*.js; then exit 1; fi
+          test "$(grep -c "?v=$v" web/index.html)" = 4
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

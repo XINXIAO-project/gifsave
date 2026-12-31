@@ -8,8 +8,9 @@
 <meta name="description" content="粘贴链接，保存 X 帖子里的动图和视频。可以先剪辑、裁切、加文字，再导出 GIF、WebP、MP4 或图片。">
 <meta name="theme-color" content="#0d3a2a">
 <link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="GifSave">
 <link rel="apple-touch-icon" href="icons/apple.png">
-<title>gifsave：保存 X 上的动图和视频</title>
+<title>GifSave：保存 X 上的动图和视频</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23146c4b'/%3E%3Cpath d='M16 7v12M10 14l6 6 6-6M8 25h16' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -41,7 +42,7 @@
 <div id="home">
   <div class="hero">
     <header class="site-top wrap">
-      <a class="brand" href="./">gifsave</a>
+      <a class="brand" href="./" aria-label="GifSave 首页"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M16 7v12M10 14l6 6 6-6M8.6 25h14.8"/></svg><span>Gif<span class="thin">Save</span></span></a>
       <nav aria-label="页面导航">
         <a href="#features">功能</a>
         <a href="#formats">格式</a>
@@ -145,7 +146,7 @@
 
   <footer>
     <div class="wrap">
-      <strong class="brand">gifsave</strong>
+      <strong class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M16 7v12M10 14l6 6 6-6M8.6 25h14.8"/></svg><span>Gif<span class="thin">Save</span></span></strong>
       <p>请只保存你有权使用的内容。本工具与 X 没有关联。<a href="https://github.com/XINXIAO-project/gifsave" target="_blank" rel="noopener noreferrer">源代码</a></p>
     </div>
   </footer>
@@ -154,7 +155,7 @@
 <!-- ==================== 剪辑台 ==================== -->
 <main id="bench" hidden>
   <header class="bar-top">
-    <button class="brand" id="again" type="button" aria-label="gifsave，回到首页">gifsave</button>
+    <button class="brand" id="again" type="button" aria-label="GifSave，回到首页"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M16 7v12M10 14l6 6 6-6M8.6 25h14.8"/></svg><span>Gif<span class="thin">Save</span></span></button>
     <label class="sr" for="filename">文件名</label>
     <input id="filename" type="text" spellcheck="false" autocomplete="off">
     <p id="meta" class="fine"></p>

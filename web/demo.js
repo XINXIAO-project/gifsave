@@ -12,7 +12,7 @@ const text = { id: 1, text: '今天也顺利靠岸', x: 0.5, y: 0.86, size: 0.13
 const SHOWS = {
   cut: { ...whole, clips: [{ id: 1, start: 0.4, end: 2.2 }, { id: 2, start: 4, end: 5.7 }] },
   crop: { ...whole, box: { x: 0.36, y: 0, w: H / W, h: 1 } },
-  text: { ...whole, texts: [text], mark: { text: '@gifsave', corner: 'tr' } },
+  text: { ...whole, texts: [text], mark: { text: '@GifSave', corner: 'tr' } },
   back: { ...whole, dir: 'bounce', speed: 2 },
 };
 

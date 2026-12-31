@@ -60,7 +60,7 @@ server.on('error', (err) => {
 
 server.on('listening', () => {
   const url = `http://localhost:${port}/`;
-  console.log(`gifsave 已启动：${url}`);
+  console.log(`GifSave 已启动：${url}`);
   console.log('关闭这个窗口即可退出。');
 });
 

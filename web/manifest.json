@@ -1,6 +1,6 @@
 {
-  "name": "gifsave",
-  "short_name": "gifsave",
+  "name": "GifSave",
+  "short_name": "GifSave",
   "description": "保存 X 上的动图和视频，剪好再存成 GIF、WebP 或 MP4。",
   "lang": "zh-CN",
   "id": "./",

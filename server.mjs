@@ -1,9 +1,8 @@
-// 本地静态服务器，无第三方依赖。只监听本机，不转发任何请求。
+// 改代码时用的本地预览，无第三方依赖。只监听本机，不转发任何请求。
 import { createServer } from 'node:http';
 import { createReadStream, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawn } from 'node:child_process';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'web');
 const TYPES = {
@@ -12,6 +11,8 @@ const TYPES = {
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.json': 'application/json; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
 };
 
@@ -61,9 +62,6 @@ server.on('listening', () => {
   const url = `http://localhost:${port}/`;
   console.log(`gifsave 已启动：${url}`);
   console.log('关闭这个窗口即可退出。');
-  if (process.argv.includes('--open') && process.platform === 'win32') {
-    spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
-  }
 });
 
 server.listen(port, '127.0.0.1');

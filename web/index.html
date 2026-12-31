@@ -6,7 +6,9 @@
 <!-- X 的媒体服务器会拒绝带外站来源页的请求，这一行不能删 -->
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="粘贴链接，保存 X 帖子里的动图和视频。可以先剪辑、裁切、加文字，再导出 GIF、WebP、MP4 或图片。">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0d3a2a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple.png">
 <title>gifsave：保存 X 上的动图和视频</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23146c4b'/%3E%3Cpath d='M16 7v12M10 14l6 6 6-6M8 25h16' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -51,7 +53,7 @@
 
     <div class="wrap">
       <h1><span>粘贴链接，</span><span>存下 X 上的动图</span></h1>
-      <p class="lead">视频也能存。剪掉多余的部分，加上文字，再存成 GIF、WebP 或 MP4。</p>
+      <p class="lead">视频也能存。剪掉多余的部分，加上文字，再存成 GIF、WebP 或 MP4。不用安装，手机和电脑打开网页就能用。</p>
 
       <form id="link-form">
         <label class="sr" for="link">X 帖子链接</label>
@@ -136,6 +138,7 @@
       <div><dt>为什么读不到帖子？</dt><dd>只能读取公开帖子，私密账号、已删除和部分敏感内容读不到。t.co 开头的短链请先打开，再复制完整链接。</dd></div>
       <div><dt>我的文件会上传吗？</dt><dd>不会，剪辑和导出都在你的浏览器里完成。读取链接时会访问 FxTwitter 和 X，显示 star 数时会访问 GitHub，它们能看到你的 IP 地址。</dd></div>
       <div><dt>关掉页面后还能接着剪吗？</dt><dd>可以。最近打开的 12 个会留在这个浏览器里，剪辑进度也在。单个超过 80 MB 的不会保留。</dd></div>
+      <div><dt>手机上怎么用？</dt><dd>用手机浏览器打开同一个网址就行。想随时打开，可以在浏览器菜单里选「添加到主屏幕」，它会像 App 一样有个图标。</dd></div>
       <div><dt>用什么浏览器？</dt><dd>建议用最新版 Chrome 或 Edge。其他浏览器没有测试过，部分格式可能导不出来。</dd></div>
     </dl>
   </section>
@@ -305,7 +308,7 @@
 <div id="drop" hidden><p>松手打开文件</p></div>
 
 <script>
-  // 直接双击这个文件打开时，浏览器不允许加载程序模块，页面会没有反应。这里给出提示。
+  // 程序没能加载时给出提示，免得页面看着正常却没有反应
   addEventListener('load', function () {
     setTimeout(function () {
       if (document.documentElement.dataset.ready) return;
@@ -313,7 +316,7 @@
       p.hidden = false;
       p.textContent = location.protocol.indexOf('http') === 0
         ? '页面没有加载完整，请刷新再试。'
-        : '这样打开用不了。请关掉这个页面，双击文件夹里的「启动.bat」。';
+        : '请用网页版：https://xinxiao-project.github.io/gifsave/';
     }, 1200);
   });
 </script>

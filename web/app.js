@@ -37,6 +37,8 @@ const CORNERS = { tl: '左上', tr: '右上', bl: '左下', br: '右下' };
 const AUTO_SECONDS = 15; // 更长的片段要点一下才开始做
 const LONG_SECONDS = 30;
 const SMALL_SIDE = 720;
+// iPhone 和 iPad 要通过系统的分享面板才能把文件存进相册
+const IOS = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const REPO = 'XINXIAO-project/gifsave'; // 页面上的 GitHub 链接写在 index.html 里
 
 /* ---------- 状态 ---------- */
@@ -259,12 +261,12 @@ function openPost(id, position = null) {
 
 async function openMedia(nextPost, nextMedia, nextVariant, signal, keep = false) {
   const { url } = nextMedia.variants[nextVariant];
-  say('正在下载');
+  say('正在读取视频');
   const blob = await download(url, {
     signal,
     onProgress: (got, total) => {
       level(total ? got / total : 0.5);
-      say(total ? `正在下载，${formatSize(got)} / ${formatSize(total)}` : `正在下载，${formatSize(got)}`);
+      say(`正在读取视频，${formatSize(got)}${total ? ` / ${formatSize(total)}` : ''}`);
     },
   });
   await setSource(blob, {
@@ -524,22 +526,29 @@ function handOver(blob) {
   const a = make('a', { href: URL.createObjectURL(file), download: file.name });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
-  $('note').textContent = `已交给浏览器下载：${file.name}，${formatSize(blob.size)}`;
+  $('note').textContent = `已交给浏览器保存：${file.name}，${formatSize(blob.size)}`;
   if (!store.get('thanked', false)) { // 每个浏览器只提一次，点不点由用户决定
     store.set('thanked', true);
     $('thanks').hidden = false;
   }
 }
 
+/** 取出画面上停着的这一帧。 */
+async function stillFrame() {
+  stage.pause();
+  $('note').textContent = '正在取这一帧';
+  try {
+    return (await run('still', { blob: source.blob, project: project(), time: stage.time, clip: stage.clip })).blob;
+  } catch (err) {
+    $('note').textContent = err.message;
+    return null;
+  }
+}
+
 async function save() {
   if (format === 'png') {
-    stage.pause();
-    $('note').textContent = '正在取这一帧';
-    try {
-      handOver((await run('still', { blob: source.blob, project: project(), time: stage.time, clip: stage.clip })).blob);
-    } catch (err) {
-      $('note').textContent = err.message;
-    }
+    const blob = await stillFrame();
+    if (blob) handOver(blob);
     return;
   }
   const ready = finished();
@@ -552,14 +561,15 @@ async function save() {
 }
 
 async function share() {
-  const waited = !finished();
-  const result = finished() ?? await produce();
-  if (!result) return;
+  const waited = format === 'png' || !finished();
+  const blob = format === 'png' ? await stillFrame() : (finished() ?? await produce())?.blob;
+  if (!blob) return;
   try {
-    await navigator.share({ files: [fileFrom(result.blob)] });
+    await navigator.share({ files: [fileFrom(blob)] });
+    render();
   } catch (err) {
-    if (isAbort(err)) return;
-    $('note').textContent = waited ? '文件准备好了，再点一次「分享」。' : '没能分享出去，可以先保存再发送。';
+    if (isAbort(err)) render();
+    else $('note').textContent = waited ? `文件准备好了，再点一次「${$('share').textContent}」。` : '没能分享出去，可以先保存再发送。';
   }
 }
 
@@ -632,7 +642,8 @@ function renderDeliver() {
   button.disabled = busy || !!loading;
   button.textContent = busy ? '正在制作' : format === 'png' ? '保存这一帧' : isMoving() && !result ? `制作 ${label}` : `保存 ${label}`;
   $('stop').hidden = !busy;
-  $('share').hidden = busy || format === 'png' || !navigator.canShare?.({ files: [new File([''], `a.${format}`, { type })] });
+  $('share').textContent = IOS ? '存到相册' : '分享';
+  $('share').hidden = busy || !navigator.canShare?.({ files: [new File([''], `a.${format}`, { type })] });
   $('bar').style.visibility = busy || loading ? 'visible' : 'hidden';
   if (busy) return;
 
@@ -1091,5 +1102,7 @@ show('home');
 renderShelf();
 showStars();
 document.documentElement.dataset.ready = '1';
-const shared = new URLSearchParams(location.search).get('url');
+// 添加到主屏幕后，安卓可以从 X 的分享菜单直接发过来，链接会在 url 或 text 里
+const params = new URLSearchParams(location.search);
+const shared = params.get('url') || params.get('text');
 if (shared) fillLink(shared);

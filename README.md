@@ -2,15 +2,13 @@
 
 保存 X 帖子里的动图和视频，可以剪辑、裁切、加文字，导出 GIF、WebP、MP4 或图片。剪辑和导出都在浏览器里完成。
 
-**在线使用：<https://xinxiao-project.github.io/gifsave/>**
+## 打开就能用
 
-打开就能用，不用安装，也不用注册。
+### <https://xinxiao-project.github.io/gifsave/>
 
-## 在自己电脑上运行
+这是网页版，手机和电脑都用同一个网址，不用下载、安装或注册。
 
-双击 `启动.bat`，浏览器会自动打开页面。需要先装好 [Node.js](https://nodejs.org/)。关掉黑色窗口就是退出。
-
-不能直接双击 `web/index.html`，浏览器不允许这样打开的页面加载程序。
+手机上想随时打开，可以在浏览器菜单里选「添加到主屏幕」。
 
 ## 功能
 
@@ -21,7 +19,7 @@
 - 导出：GIF、动态 WebP、MP4、单帧 PNG，可以设文件大小上限
 - 最近打开的 12 个素材会留在浏览器里，可以继续编辑
 
-## 快捷键
+## 快捷键（电脑）
 
 | 按键 | 作用 |
 | --- | --- |
@@ -31,9 +29,11 @@
 | S | 在当前位置分割 |
 | Ctrl+Z / Ctrl+Y | 撤销、重做 |
 
-## 部署
+## 开发
 
-`web/` 是纯静态目录，没有后端，也不用构建。推送到 `main` 分支后，GitHub Actions 会自动把它发布到 GitHub Pages。也可以把整个目录上传到其他静态托管（需要 HTTPS）。
+只想使用的话不用看这一节。
+
+`web/` 就是整个网站，纯静态，不用构建。推送到 `main` 分支后，GitHub Actions 会自动更新网页版。改代码时可以运行 `node server.mjs` 在本机预览。
 
 ## 文件
 
@@ -48,6 +48,7 @@
 | `web/shelf.js` | 「最近打开」，存在浏览器的 IndexedDB 里 |
 | `web/demo.js`、`web/scene.js` | 首页的功能演示，以及演示和示例共用的小船画面，由代码画出 |
 | `web/x.js` | 识别链接、查询帖子、下载媒体 |
+| `web/manifest.json`、`web/icons/` | 添加到主屏幕时用的名字和图标 |
 | `web/vendor/` | [mediabunny](https://mediabunny.dev/)（MPL-2.0）和 [gifenc](https://github.com/mattdesl/gifenc)（MIT） |
 
 ## 已知限制
